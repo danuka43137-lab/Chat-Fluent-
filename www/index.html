@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChatFluent — Chat Fluent Like a Native</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="ChatFluent Icon" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">ChatFluent</h1>
+          <p class="brand-sub">Chat Fluent Like a Native</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" title="Switch Light/Dark Mode">🌓</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="segmented" id="modeSwitch">
+        <button class="seg-btn active" data-mode="lecturer">👨‍🏫 Lecturer</button>
+        <button class="seg-btn" data-mode="native">🗣️ Native Chat</button>
+        <button class="seg-btn" data-mode="roleplay">🎭 Roleplay</button>
+      </div>
+
+      <div class="sub-controls">
+        <select id="scenarioSelect" class="select-input">
+          <option value="General Daily Life">Scene: Daily Life</option>
+          <option value="Job Interview">Scene: Job Interview</option>
+          <option value="Shopping & Bargaining">Scene: Shopping</option>
+          <option value="Travel & Directions">Scene: Travel & Directions</option>
+          <option value="Workplace & Meetings">Scene: Workplace</option>
+        </select>
+
+        <select id="replyModeSelect" class="select-input">
+          <option value="both">Reply: Voice + Text</option>
+          <option value="voice">Reply: Voice Only</option>
+          <option value="text">Reply: Text Only</option>
+        </select>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="chatTab">💬 Live Session</button>
+      <button class="tab-btn" data-tab="savedTab">📌 Saved & Fixes (<span id="savedCount">0</span>)</button>
+    </nav>
+
+    <main id="chatTab" class="tab-panel active">
+      <div id="chatMessages" class="chat-feed">
+        <div class="msg bot-msg">
+          <div class="msg-meta">ChatFluent Lecturer</div>
+          <div class="msg-text">
+            ආයුබෝවන්! මම ඔබේ English speaking tutor. ඔබට කැමති භාෂාවකින් (සිංහලෙන් හෝ ඉංග්‍රීසියෙන්) voice හෝ text මගින් අහන්න. මම උත්තර දීලා ඔබේ English වැරදිත් සරලව හදලා දෙන්නම්!
+          </div>
+          <div class="msg-actions">
+            <button class="mini-btn speak-btn">🔊 Listen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="voice-row">
+          <span class="voice-label">Mic Language:</span>
+          <button id="micLangBtn" class="pill-btn" data-lang="en-US">🇺🇸 English (en-US)</button>
+          <button id="micBtn" class="mic-btn">🎤 Speak</button>
+          <button id="stopSpeechBtn" class="mini-btn" title="Stop Audio">⏹️</button>
+        </div>
+        <div class="input-row">
+          <textarea id="userInput" rows="2" placeholder="Type in English or Sinhala, or tap Speak..."></textarea>
+          <button id="sendBtn" class="send-btn">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="savedTab" class="tab-panel">
+      <div class="saved-header">
+        <h3>Saved Phrases & Corrections</h3>
+        <button id="clearSavedBtn" class="danger-btn">Clear All</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </main>
+
+    <div id="settingsModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Settings (Unlimited App Usage)</h3>
+          <button id="closeSettingsBtn" class="icon-btn">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="field-label">Gemini API Key (Saved locally on your phone)</label>
+          <input type="password" id="apiKeyInput" class="text-input" placeholder="AIza..." />
+          <p class="hint">
+            * App එකේ කිසිම daily usage limit එකක් නැහැ. API Key එකක් දැම්මොත් real smart AI replies ලැබෙනවා; නැත්නම් built-in practice tutor mode එක වැඩ කරනවා.
+          </p>
+
+          <label class="field-label">Speech Speed</label>
+          <select id="speechRateSelect" class="select-input full">
+            <option value="0.8">Slow (0.8x - Easy to catch)</option>
+            <option value="1.0" selected>Normal (1.0x - Natural)</option>
+            <option value="1.15">Fast (1.15x - Native pace)</option>
+          </select>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="autoSpeakCheck" checked />
+            <span>Auto-speak English responses</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button id="saveSettingsBtn" class="send-btn">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
