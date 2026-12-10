@@ -1,0 +1,8 @@
+{
+  "appId": "com.chatfluent.nativeapp",
+  "appName": "ChatFluent",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
